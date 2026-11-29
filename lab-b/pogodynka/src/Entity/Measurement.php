@@ -58,7 +58,16 @@ class Measurement
         return $this->celcius;
     }
 
-    public function setCelcius(string $celcius): static
+    public function getFahrenheit(): ?float
+    {
+        if ($this->celcius === null || $this->celcius === '') {
+            return null;
+        }
+
+        return (((float) $this->celcius) * (9 / 5)) + 32;
+    }
+
+    public function setCelcius(float $celcius): static
     {
         $this->celcius = $celcius;
 

@@ -20,30 +20,55 @@ final class WeatherApiController extends AbstractController
     public function index(
         #[MapQueryParameter] string $city,
         #[MapQueryParameter] string $country,
-        #[MapQueryParameter] bool $json,
-    ): Response
-    {
+        #[MapQueryParameter] bool $json = false,
+        #[MapQueryParameter] bool $twig = false,
+    ): Response {
         $measurements = $this->weatherUtil->getWeatherForCountryAndCity($country, $city);
 
+        $formattedMeasurements = array_map(
+            static fn(Measurement $m): array => [
+                'date' => $m->getDate()->format('Y-m-d'),
+                'celsius' => $m->getCelcius(),
+                'fahrenheit' => $m->getFahrenheit(),
+            ],
+            $measurements
+        );
+
+        $payload = [
+            'city' => $city,
+            'country' => $country,
+            'measurements' => $formattedMeasurements,
+        ];
+
         if ($json) {
-            return $this->json([
-                'city' => $city,
-                'country' => $country,
-                'measurements' => array_map(fn(Measurement $m) => [
-                    'date' => $m->getDate()->format('Y-m-d'),
-                    'celsius' => $m->getCelcius(),
-                ], $measurements),
+            if ($twig) {
+                return $this->render(
+                    'weather_api/index.json.twig',
+                    ['payload' => $payload]
+                );
+            }
+
+            return $this->json($payload);
+        }
+
+        if ($twig) {
+            return $this->render(
+                'weather_api/index.csv.twig', [
+                'payload' => $payload
             ]);
         }
+
         $csv = "city,country,date,celsius\n";
+
         $csv .= implode("\n", array_map(fn(Measurement $m) => implode(',', [
             $city,
             $country,
             $m->getDate()->format('Y-m-d'),
             $m->getCelcius(),
+            $m->getFahrenheit(),
         ]), $measurements));
 
-        return new Response($csv, Response::HTTP_OK, [
+        return new Response($csv,  Response::HTTP_OK, [
             'Content-Type' => 'text/plain; charset=UTF-8',
         ]);
     }
