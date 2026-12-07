@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+@Entity
 public class Weather {
 
     @Id
@@ -13,37 +14,42 @@ public class Weather {
     private float temperature;
     private LocalDateTime date;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name = "location_id")
     private Location location;
 
-    public Weather(){}
-
-    public Weather(float temperature, LocalDateTime date){
+    public Weather(float temperature, LocalDateTime date) {
         this.temperature = temperature;
         this.date = date;
     }
 
-    public int getId(){
+    public Weather(){}
+
+    public int getId() {
         return this.id;
     }
 
-    public void setTemperature(float temperature){
+    public void setTemperature(float temperature) {
         this.temperature = temperature;
     }
 
-    public float getTemperature(){
+    public float getTemperature() {
         return this.temperature;
     }
 
-    public void setDate(LocalDateTime date){
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 
-    public LocalDateTime getDate(){
+    public LocalDateTime getDate() {
         return this.date;
     }
-    public Location getLocation(){
+
+    public Location getLocation() {
         return this.location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
     }
 }

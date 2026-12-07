@@ -6,6 +6,7 @@ import org.hibernate.engine.internal.Cascade;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class Location {
 
     @Id
@@ -23,6 +24,11 @@ public class Location {
     public Location(String city, String country) {
         this.city = city;
         this.country = country;
+    }
+
+    public void addWeather(Weather weather) {
+        weatherArray.add(weather);
+        weather.setLocation(this);
     }
 
     public int getId() {

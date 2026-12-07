@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 public interface WeatherRepository extends JpaRepository<Weather, Long> {
 
-    Page<Weather> findByMeasurementDateAndLocation(
+    Page<Weather> findByDateAndLocation(
             LocalDateTime date, Location location, Pageable pageable
     );
 
