@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Random } from './randomize';
+import { RandomService } from './randomize';
 
 describe('Random', () => {
-  let service: Random;
+  let service: RandomService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Random);
+    service = TestBed.inject(RandomService);
   });
 
   it('should be created', () => {

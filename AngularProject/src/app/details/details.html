@@ -1,0 +1,29 @@
+@if (location) {
+  <h2>Dane meteorologiczne</h2>
+
+  <h3>{{ location.name }}</h3>
+
+  <p>Współrzędne: {{ location.latitude }}, {{ location.longitude }}</p>
+
+  <h3>Pomiary:</h3>
+
+  @for (measurement of weather; track measurement.date) {
+    <div>
+      <h4>Data: {{ measurement.date }}</h4>
+
+      <p>Temperatura: {{ measurement.temperature }} °C</p>
+
+      <p>Wilgotność: {{ measurement.humidity }} %</p>
+
+      <p>Ciśnienie: {{ measurement.pressure }} hPa</p>
+
+      <p>Prędkość wiatru: {{ measurement.windSpeed }} km/h</p>
+
+      <hr>
+    </div>
+  }
+} @else {
+  <p>Nie znaleziono lokalizacji.</p>
+}
+
+<a routerLink="/">Powrót do listy lokalizacji</a>

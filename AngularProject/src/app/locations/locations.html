@@ -1,0 +1,22 @@
+<h2>Lista lokalizacji</h2>
+
+<ul>
+  @for (location of locations; track location.id) {
+    <li>
+      <h3>{{ location.name }}</h3>
+
+      <p>
+        Szerokość geograficzna: {{ location.latitude }}
+      </p>
+
+      <p>
+        Długość geograficzna: {{ location.longitude }}
+      </p>
+
+      <a [routerLink]="['/details', location.id]">
+        Zobacz pomiary
+      </a>
+      <br><br>
+    </li>
+  }
+</ul>
