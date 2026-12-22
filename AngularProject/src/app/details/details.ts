@@ -5,11 +5,13 @@ import { WeatherService } from '../services/weather';
 import { Weather } from '../models/weather';
 import { Location } from '../models/location';
 import { LocationService } from '../services/location';
+import { MatCardModule } from '@angular/material/card';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   selector: 'app-details',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, MatCardModule, MatChipsModule],
   templateUrl: './details.html',
   styleUrl: './details.css'
 })

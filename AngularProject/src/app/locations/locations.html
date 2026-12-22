@@ -1,22 +1,25 @@
-<h2>Lista lokalizacji</h2>
+<section class="locations-view">
+  <h2 class="section-heading">Lista lokalizacji</h2>
 
-<ul>
-  @for (location of locations; track location.id) {
-    <li>
-      <h3>{{ location.name }}</h3>
+  <div class="locations-grid">
+    @for (location of locations; track location.id) {
+      <mat-card class="location-card">
+        <mat-card-header>
+          <mat-card-title>{{ location.name }}</mat-card-title>
+          <mat-card-subtitle>Lokalizacja pomiarowa</mat-card-subtitle>
+        </mat-card-header>
 
-      <p>
-        Szerokość geograficzna: {{ location.latitude }}
-      </p>
+        <mat-card-content>
+          <p>Szerokość geograficzna: <strong>{{ location.latitude }}</strong></p>
+          <p>Długość geograficzna: <strong>{{ location.longitude }}</strong></p>
+        </mat-card-content>
 
-      <p>
-        Długość geograficzna: {{ location.longitude }}
-      </p>
-
-      <a [routerLink]="['/details', location.id]">
-        Zobacz pomiary
-      </a>
-      <br><br>
-    </li>
-  }
-</ul>
+        <mat-card-actions align="end">
+          <a mat-flat-button [routerLink]="['/details', location.id]">
+            Zobacz pomiary
+          </a>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+</section>
